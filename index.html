@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>برنامج دعم اللغة العربية | منصة إثرائية</title>
+    <!-- Google Fonts: Cairo & Tajawal -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="grammar.css">
+</head>
+<body>
+
+    <!-- Background Decoration -->
+    <div class="bg-shape bg-shape-1"></div>
+    <div class="bg-shape bg-shape-2"></div>
+
+    <!-- Header -->
+    <header class="main-header">
+        <div class="logo">
+            <h1>لُغَتِي الإِبْدَاعُ</h1>
+            <p>برنامج دعم مهارات اللغة العربية</p>
+        </div>
+        <div class="user-controls">
+            <button id="themeToggle" class="btn-icon" aria-label="تبديل المظهر">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+            </button>
+            <div class="user-profile">
+                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=student" alt="صورة الطالب" class="avatar">
+                <span class="user-name">الطالب المبدع</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main id="app-container">
+        
+        <!-- Portal View (Dashboard) -->
+        <section id="portal-view" class="view active-view">
+            <div class="welcome-banner">
+                <h2>أهلاً بك في رحلة إتقان اللغة العربية 🚀</h2>
+                <p>اختر إحدى المهارات التالية لنبدأ المغامرة وتبدأ مسيرة الإبداع اللغوي.</p>
+            </div>
+
+            <div class="apps-grid">
+                <!-- App 1: Listening and Speaking -->
+                <div class="app-card" onclick="navigateTo('app-speaking')">
+                    <div class="card-icon gradient-yellow">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="22"></line></svg>
+                    </div>
+                    <h3>التواصل الشفوي</h3>
+                    <p>الاستماع المتيقظ والتحدث بطلاقة</p>
+                    <div class="progress-bar"><div class="fill" style="width: 20%;"></div></div>
+                </div>
+
+                <!-- App 2: Reading -->
+                <div class="app-card" onclick="navigateTo('app-reading')">
+                    <div class="card-icon gradient-green">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+                    </div>
+                    <h3>الفهم القرائي</h3>
+                    <p>سبر أغوار النصوص واصطياد المعاني</p>
+                    <div class="progress-bar"><div class="fill" style="width: 20%;"></div></div>
+                </div>
+
+                <!-- App 3: Writing -->
+                <div class="app-card" onclick="navigateTo('app-writing')">
+                    <div class="card-icon gradient-blue">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"></path><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path><path d="M2 2l7.586 7.586"></path><circle cx="11" cy="11" r="2"></circle></svg>
+                    </div>
+                    <h3>الإنتاج الكتابي</h3>
+                    <p>ريشة الكاتب المبدع والقصص الرائعة</p>
+                    <div class="progress-bar"><div class="fill" style="width: 10%;"></div></div>
+                </div>
+
+                <!-- App 4: Grammar & Spelling -->
+                <div class="app-card" onclick="navigateTo('app-grammar')">
+                    <div class="card-icon gradient-purple">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                    </div>
+                    <h3>السلامة اللغوية</h3>
+                    <p>إتقان القواعد وقطار الإعراب</p>
+                    <div class="progress-bar"><div class="fill" style="width: 25%;"></div></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- App 1 View: Listening & Speaking -->
+        <section id="app-speaking" class="view hidden">
+            <div class="app-header">
+                <button class="btn-back" onclick="navigateTo('portal-view')">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                    العودة للرئيسية
+                </button>
+                <h2>تطبيق التواصل الشفوي</h2>
+                <p>اختر النشاط لتبدأ التدريب</p>
+            </div>
+
+            <div class="activities-grid">
+                <!-- Activity 1 -->
+                <div class="activity-card" onclick="openActivity('speaking-act-1')">
+                    <div class="act-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M8 7h6"/><path d="M8 11h8"/></svg></div>
+                    <div class="act-info">
+                        <h4>قصص مسموعة وتفاعلية</h4>
+                        <p>استمع للقصة بتركيز وأجب عن الأسئلة لقياس فهمك.</p>
+                    </div>
+                </div>
+
+                <!-- Activity 2 -->
+                <div class="activity-card" onclick="openActivity('speaking-act-2')">
+                    <div class="act-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg></div>
+                    <div class="act-info">
+                        <h4>مختبر النطق</h4>
+                        <p>استمع للجمل ورددها بصوتك لتقييم النطق السليم.</p>
+                    </div>
+                </div>
+
+                <!-- Activity 3 -->
+                <div class="activity-card" onclick="openActivity('speaking-act-3')">
+                    <div class="act-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+                    <div class="act-info">
+                        <h4>ألعاب تبادل الأدوار</h4>
+                        <p>تفاعل مع الشخصيات واختر الرد المناسب في المواقف المختلفة.</p>
+                    </div>
+                </div>
+
+                <!-- Activity 4 -->
+                <div class="activity-card" onclick="openActivity('speaking-act-4')">
+                    <div class="act-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48 0a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"/></svg></div>
+                    <div class="act-info">
+                        <h4>الإذاعة المدرسية المشوقة</h4>
+                        <p>تولَّ قيادة البث الإذاعي وتدرب على الإلقاء بثقة.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Activity Container (Initially Hidden) -->
+            <div id="activity-container" class="hidden">
+                 <!-- Activity UI will be injected here via JS -->
+            </div>
+        </section>
+
+        <!-- App 2 View: Reading Comprehension -->
+        <section id="app-reading" class="view hidden">
+            <div class="app-header">
+                <button class="btn-back" onclick="navigateTo('portal-view')">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                    العودة للرئيسية
+                </button>
+                <h2>تطبيق الفهم القرائي</h2>
+                <p>اختر النشاط لتبدأ رحلة الاستيعاب والتحليل</p>
+            </div>
+
+            <div class="activities-grid reading-grid">
+                <!-- Activity 1 -->
+                <div class="activity-card" onclick="openActivity('reading-act-1')">
+                    <div class="act-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg></div>
+                    <div class="act-info">
+                        <h4>نصوص من بلدي</h4>
+                        <p>اقرأ النص بتركيز وأجب عن الأسئلة المرافقة لقياس الفهم.</p>
+                    </div>
+                </div>
+
+                <!-- Activity 2 -->
+                <div class="activity-card" onclick="openActivity('reading-act-2')">
+                    <div class="act-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></div>
+                    <div class="act-info">
+                        <h4>صائد المعاني</h4>
+                        <p>اكتشف مرادفات وأضداد الكلمات من خلال السياق.</p>
+                    </div>
+                </div>
+
+                <!-- Activity 3 -->
+                <div class="activity-card" onclick="openActivity('reading-act-3')">
+                    <div class="act-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg></div>
+                    <div class="act-info">
+                        <h4>قطار الأحداث</h4>
+                        <p>رتب أحداث القصة تسلسلياً لتبني القصة بشكل صحيح.</p>
+                    </div>
+                </div>
+
+                <!-- Activity 4 -->
+                <div class="activity-card" onclick="openActivity('reading-act-4')">
+                    <div class="act-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+                    <div class="act-info">
+                        <h4>المحقق اللغوي</h4>
+                        <p>استخرج الظواهر النحوية واللغوية من النص بذكاء.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="reading-activity-container" class="hidden">
+                 <!-- Activity UI will be injected here via JS -->
+            </div>
+        </section>
+
+        <!-- App 3 View: Writing Production -->
+        <section id="app-writing" class="view hidden">
+            <div class="app-header">
+                <button class="btn-back" onclick="navigateTo('portal-view')">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                    العودة للرئيسية
+                </button>
+                <h2>تطبيق الإنتاج الكتابي</h2>
+                <p>أطلق العنان لمخيلتك وقلمك المبدع</p>
+            </div>
+
+            <div class="activities-grid">
+                <!-- Activity 1 -->
+                <div class="activity-card" onclick="openWritingActivity('writing-act-1')">
+                    <div class="act-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div>
+                    <div class="act-info">
+                        <h4>الكتابة من صورة</h4>
+                        <p>تأمل الصورة واكتب فقرة تصف ما تراه مستعيناً ببنك الكلمات.</p>
+                    </div>
+                </div>
+
+                <!-- Activity 2 -->
+                <div class="activity-card" onclick="openWritingActivity('writing-act-2')">
+                    <div class="act-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg></div>
+                    <div class="act-info">
+                        <h4>إكمال القصة</h4>
+                        <p>اقرأ البداية المشوقة وأكمل أحداث القصة بخيالك الإبداعي.</p>
+                    </div>
+                </div>
+
+                <!-- Activity 3 -->
+                <div class="activity-card" onclick="openWritingActivity('writing-act-3')">
+                    <div class="act-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg></div>
+                    <div class="act-info">
+                        <h4>بناء الفقرة</h4>
+                        <p>رتب الجمل المبعثرة بشكل منطقي لتكوين فقرة مترابطة.</p>
+                    </div>
+                </div>
+
+                <!-- Activity 4 -->
+                <div class="activity-card" onclick="openWritingActivity('writing-act-4')">
+                    <div class="act-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></div>
+                    <div class="act-info">
+                        <h4>المحرر اللغوي</h4>
+                        <p>اكتشف الأخطاء الإملائية والنحوية في النص وصححها.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="writing-activity-container" class="hidden">
+                 <!-- Activity UI will be injected here via JS -->
+            </div>
+        </section>
+
+        <!-- App 4 View: Grammar & Spelling -->
+        <section id="app-grammar" class="view hidden">
+            <div class="app-header">
+                <button class="btn-back" onclick="navigateTo('portal-view')">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                    العودة للرئيسية
+                </button>
+                <h2>تطبيق السلامة اللغوية</h2>
+                <p>إتقان القواعد والإملاء بطريقة ممتعة</p>
+            </div>
+
+            <div class="activities-grid">
+                <!-- Activity 1 -->
+                <div class="activity-card" onclick="openGrammarActivity('grammar-act-1')">
+                    <div class="act-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="12" y1="4" x2="12" y2="20"/></svg></div>
+                    <div class="act-info">
+                        <h4>قطار الإعراب</h4>
+                        <p>اربط الكلمات بعربات القطار المناسبة لموقعها الإعرابي.</p>
+                    </div>
+                </div>
+
+                <!-- Activity 2 -->
+                <div class="activity-card" onclick="openGrammarActivity('grammar-act-2')">
+                    <div class="act-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+                    <div class="act-info">
+                        <h4>صائد الهمزات</h4>
+                        <p>اختر الهمزة الصحيحة (وصل، قطع، متطرفة) لتصطاد الكلمة.</p>
+                    </div>
+                </div>
+
+                <!-- Activity 3 -->
+                <div class="activity-card" onclick="openGrammarActivity('grammar-act-3')">
+                    <div class="act-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></div>
+                    <div class="act-info">
+                        <h4>سلة التصنيفات</h4>
+                        <p>قم بفرز الكلمات المعروضة ورميها في سلة الاسم، الفعل، أو الحرف.</p>
+                    </div>
+                </div>
+
+                <!-- Activity 4 -->
+                <div class="activity-card" onclick="openGrammarActivity('grammar-act-4')">
+                    <div class="act-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg></div>
+                    <div class="act-info">
+                        <h4>عجلة الحركات</h4>
+                        <p>اختر التشكيل الصحيح (ضمة، فتحة، كسرة، سكون) للكلمات.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="grammar-activity-container" class="hidden">
+                 <!-- Activity UI will be injected here via JS -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <p>© 2026 جميع الحقوق محفوظة</p>
+        <p>تم التصميم التعليمي والتطوير التكنولوجي بواسطة</p>
+        <p>د. السيد صفاء الرفاعي</p>
+    </footer>
+
+    <script src="app.js?v=4"></script>
+    <script src="grammar.js?v=1"></script>
+</body>
+</html>

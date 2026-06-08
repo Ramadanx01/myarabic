@@ -1,0 +1,308 @@
+/* =========================================
+   GRAMMAR APP STYLES (السلامة اللغوية)
+========================================= */
+
+/* --- Activity 1: قطار الإعراب (Grammar Train) --- */
+.sentence-display {
+    font-size: 1.8rem;
+    font-weight: bold;
+    text-align: center;
+    color: var(--primary);
+    margin: 1.5rem 0;
+    font-family: 'Cairo', sans-serif;
+}
+
+.words-bank {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 3rem;
+    min-height: 60px;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 8px;
+    border: 2px dashed var(--border);
+}
+
+.draggable-word {
+    background: var(--surface);
+    color: var(--text-main);
+    padding: 0.5rem 1.5rem;
+    border-radius: 8px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: grab;
+    box-shadow: var(--shadow-sm);
+    border: 2px solid var(--primary);
+    user-select: none;
+    transition: transform 0.2s;
+}
+
+.draggable-word:active {
+    cursor: grabbing;
+}
+
+.draggable-word.dragging {
+    opacity: 0.5;
+    transform: scale(1.05);
+}
+
+.train-wrapper {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    overflow-x: auto;
+    padding: 1rem 0;
+    margin-bottom: 2rem;
+}
+
+.train-wrapper.train-move {
+    animation: trainMoveOut 3s forwards;
+}
+
+@keyframes trainMoveOut {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-150%); }
+}
+
+.train-engine {
+    font-size: 4rem;
+    line-height: 1;
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2));
+    margin-bottom: -10px;
+}
+
+.train-connector {
+    width: 20px;
+    height: 10px;
+    background: #475569;
+    margin-bottom: 15px;
+}
+
+.train-car-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.train-slot {
+    width: 120px;
+    height: 60px;
+    border: 2px dashed #94a3b8;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+    transition: background 0.3s;
+}
+
+.train-slot.drag-over {
+    background: rgba(16, 185, 129, 0.1);
+    border-color: #10b981;
+}
+
+.slot-placeholder {
+    color: #94a3b8;
+    font-size: 0.9rem;
+}
+
+.train-slot .draggable-word {
+    margin: 0;
+    border: none;
+    background: transparent;
+    box-shadow: none;
+    color: var(--primary);
+}
+
+.train-car-body {
+    width: 120px;
+    height: 50px;
+    background: linear-gradient(135deg, var(--primary) 0%, #3b82f6 100%);
+    border-radius: 8px 8px 0 0;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: inset 0 -5px 0 rgba(0,0,0,0.1);
+}
+
+.car-label {
+    color: white;
+    font-weight: bold;
+}
+
+.wheels {
+    position: absolute;
+    bottom: -15px;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+}
+
+.wheel {
+    width: 24px;
+    height: 24px;
+    background: #1e293b;
+    border-radius: 50%;
+    border: 3px solid #cbd5e1;
+}
+
+.shake {
+    animation: shake 0.5s;
+}
+
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    50% { transform: translateX(5px); }
+    75% { transform: translateX(-5px); }
+    100% { transform: translateX(0); }
+}
+
+/* --- Activity 2: صائد الهمزات (Hamza Hunter) --- */
+.hamza-targets-container {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin: 2rem 0;
+}
+
+.hamza-target {
+    background: var(--surface);
+    border: 3px solid var(--primary);
+    color: var(--primary);
+    font-size: 1.5rem;
+    font-weight: bold;
+    padding: 1rem 2rem;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.hamza-target:hover:not(.disabled) {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+}
+
+.hamza-target.hit-correct {
+    background: #10b981;
+    border-color: #10b981;
+    color: white;
+    transform: scale(1.1);
+    animation: pop 0.5s;
+}
+
+.hamza-target.hit-wrong {
+    background: #ef4444;
+    border-color: #ef4444;
+    color: white;
+    animation: shake 0.5s;
+}
+
+.hamza-target.disabled {
+    pointer-events: none;
+    opacity: 0.6;
+}
+
+@keyframes pop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1.1); }
+}
+
+/* --- Activity 3: سلة التصنيفات (Sorting Baskets) --- */
+.sorting-words-bank {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 4rem;
+    min-height: 60px;
+}
+
+.sort-word {
+    background: var(--primary);
+    color: white;
+    border: 2px solid var(--primary);
+    padding: 0.5rem 1.5rem;
+    border-radius: 20px;
+    font-size: 1.3rem;
+    font-weight: bold;
+    cursor: grab;
+    box-shadow: var(--shadow-md);
+    transition: transform 0.2s, box-shadow 0.2s;
+    font-family: 'Cairo', sans-serif;
+}
+
+.sort-word:active {
+    cursor: grabbing;
+}
+
+.sort-word.dragging {
+    opacity: 0.5;
+    transform: scale(1.1);
+}
+
+.baskets-container {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.basket {
+    background: var(--surface);
+    border: 3px dashed var(--border);
+    border-radius: 12px;
+    width: 150px;
+    height: 150px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+}
+
+.basket.drag-over {
+    border-color: var(--primary);
+    background: rgba(var(--primary-rgb), 0.1);
+    transform: scale(1.05);
+}
+
+.basket-icon {
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+}
+
+.basket-label {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--text-main);
+}
+
+/* --- Activity 4: عجلة الحركات (Harakat Wheel) --- */
+.haraka-btn {
+    background: var(--background);
+    border: 2px solid var(--primary);
+    color: var(--primary);
+    font-size: 2.5rem;
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Amiri', serif;
+}
+
+.haraka-btn:hover {
+    background: var(--primary);
+    color: white;
+    transform: scale(1.1);
+}
